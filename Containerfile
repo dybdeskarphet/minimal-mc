@@ -30,7 +30,7 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
 
 
 # Distroless Debian 13 (glibc 2.41 + libstdc++ + ca-certificates; no shell, no apt, no coreutils)
-FROM gcr.io/distroless/cc-debian13:latest
+FROM gcr.io/distroless/cc-debian13@sha256:d3060f1f46d2e4b2e11b5dfc1244df4402ec9f3e3cc2ecca5eae6bd1ee76890a
 
 LABEL org.opencontainers.image.title="minimal-mc" \
       org.opencontainers.image.description="Distroless EULA-compliant Minecraft 26.3 Fabric bootstrapper with jlink Java 25 and lazymc" \
