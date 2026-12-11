@@ -17,5 +17,5 @@ view-distance=8
 simulation-distance=5
 sync-chunk-writes=false
 region-file-compression=lz4
-network-compression-threshold=256
+network-compression-threshold=512
 max-tick-time=60000

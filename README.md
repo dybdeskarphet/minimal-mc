@@ -4,7 +4,7 @@ Distroless, EULA-compliant container bootstrapper for **Minecraft Java 26.3 (Fab
 
 ## What Is Inside
 
-* **Base:** `gcr.io/distroless/cc-debian13` — no Ubuntu, no `apt`, no shell, no `curl`/`jq`; only `glibc`, `libstdc++`, and `ca-certificates` (so Krypton + Netty native epoll work).
+* **Base:** `gcr.io/distroless/cc-debian13` running as non-root `1000:1000` — no Ubuntu, no `apt`, no shell, no `curl`/`jq`; only `glibc`, `libstdc++`, and `ca-certificates` (so Krypton + Netty native epoll work).
 * **Java:** Stripped **Java 25** runtime built with `jlink --compress=zip-9`, `-XX:+UseCompactObjectHeaders`, and periodic G1 heap uncommit so unused RAM returns to the OS when quiet.
 * **Bootstrapper (`main.go`):** Zero-dependency static Go binary with embedded `server.properties.default`. No Mojang jars or worlds live in the image; on first boot (or version/mod change), it fetches Fabric via `meta.fabricmc.net` and mods (`fabric-api`, `lithium`, `ferrite-core`, `krypton`, `servercore`) via Modrinth API v2 with `sha512` verification.
 * **Idle sleep/wake (`lazymc`):** Holds `:25565` at a few MB of RAM while empty, starts Java on whitelisted player join, and cleanly saves/stops Java after `LAZY_SLEEP_AFTER` seconds (`freeze_process = false`).

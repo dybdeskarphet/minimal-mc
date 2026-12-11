@@ -48,7 +48,7 @@ ENV JAVA_HOME=/opt/jre \
     MODRINTH_MODS="fabric-api,lithium,ferrite-core,krypton,servercore" \
     JVM_XMS=256M \
     JVM_XMX=1280M \
-    JVM_OPTS="-XX:+UseCompactObjectHeaders -XX:+UseG1GC -XX:G1ReservePercent=15 -XX:MaxGCPauseMillis=50 -XX:G1PeriodicGCInterval=60000 -XX:MinHeapFreeRatio=15 -XX:MaxHeapFreeRatio=35" \
+    JVM_OPTS="-XX:+UseCompactObjectHeaders -XX:+UseG1GC -XX:+UseStringDeduplication -XX:+ExitOnOutOfMemoryError -XX:G1ReservePercent=15 -XX:MaxGCPauseMillis=50 -XX:G1PeriodicGCInterval=60000 -XX:MinHeapFreeRatio=15 -XX:MaxHeapFreeRatio=35" \
     LAZY_ENABLED=true \
     LAZY_SLEEP_AFTER=600 \
     LAZY_MIN_ONLINE=60 \
@@ -56,6 +56,7 @@ ENV JAVA_HOME=/opt/jre \
     LAZY_SERVER_PORT=25566 \
     LAZY_WAKE_WHITELIST=true
 
+USER 1000:1000
 WORKDIR /data
 EXPOSE 25565/tcp
 

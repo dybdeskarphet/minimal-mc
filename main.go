@@ -330,7 +330,7 @@ func main() {
 	modList := envOr("MODRINTH_MODS", "fabric-api,lithium,ferrite-core,krypton,servercore")
 	xms := envOr("JVM_XMS", "256M")
 	xmx := envOr("JVM_XMX", "1280M")
-	jvmOpts := envOr("JVM_OPTS", "-XX:+UseCompactObjectHeaders -XX:+UseG1GC -XX:G1ReservePercent=15 -XX:MaxGCPauseMillis=50 -XX:G1PeriodicGCInterval=60000 -XX:MinHeapFreeRatio=15 -XX:MaxHeapFreeRatio=35")
+	jvmOpts := envOr("JVM_OPTS", "-XX:+UseCompactObjectHeaders -XX:+UseG1GC -XX:+UseStringDeduplication -XX:+ExitOnOutOfMemoryError -XX:G1ReservePercent=15 -XX:MaxGCPauseMillis=50 -XX:G1PeriodicGCInterval=60000 -XX:MinHeapFreeRatio=15 -XX:MaxHeapFreeRatio=35")
 
 	if err := os.Chdir(dataDir); err != nil {
 		fmt.Fprintf(os.Stderr, "ERROR: %v\n", err)
