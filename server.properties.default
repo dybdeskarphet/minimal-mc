@@ -1,0 +1,21 @@
+# Tuned defaults for low-RAM / 2-vCPU survival hosting
+motd=Minimal 26.3 Survival
+server-port=25565
+server-ip=
+max-players=10
+online-mode=true
+white-list=true
+enforce-whitelist=true
+enforce-secure-profile=true
+
+difficulty=normal
+gamemode=survival
+pvp=true
+spawn-protection=0
+
+view-distance=8
+simulation-distance=5
+sync-chunk-writes=false
+region-file-compression=lz4
+network-compression-threshold=256
+max-tick-time=60000
