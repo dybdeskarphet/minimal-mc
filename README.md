@@ -24,6 +24,10 @@ Distroless, EULA-compliant container bootstrapper for **Minecraft Java 26.3 (Fab
 | `LAZY_SLEEP_AFTER` | `600` | Idle seconds before stopping Java |
 | `LAZY_PUBLIC_ADDR` | `0.0.0.0:25565` | Set `127.0.0.1:25565` for Tailscale-only |
 | `LAZY_WAKE_WHITELIST` | `true` | Only whitelisted players wake a sleeping server |
+| `LAZY_MOTD_SLEEPING` | `""` | Custom `lazymc` MOTD when sleeping (supports `\n` and `§` codes) |
+| `LAZY_MOTD_STARTING` | `""` | Custom `lazymc` MOTD while waking up |
+| `LAZY_MOTD_STOPPING` | `""` | Custom `lazymc` MOTD while shutting down |
+| `LAZY_MOTD_FROM_SERVER` | `true` | Mirror `server.properties` MOTD once running |
 
 ## Local Test
 

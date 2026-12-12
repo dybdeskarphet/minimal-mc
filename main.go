@@ -261,9 +261,28 @@ func runLazymc(mcVersion, mcProtocol, xms, xmx, jvmOpts string) error {
 	sleepAfter := envOr("LAZY_SLEEP_AFTER", "600")
 	minOnline := envOr("LAZY_MIN_ONLINE", "60")
 	wakeWhitelist := envOr("LAZY_WAKE_WHITELIST", "true")
+	motdSleeping := strings.ReplaceAll(os.Getenv("LAZY_MOTD_SLEEPING"), `\n`, "\n")
+	motdStarting := strings.ReplaceAll(os.Getenv("LAZY_MOTD_STARTING"), `\n`, "\n")
+	motdStopping := strings.ReplaceAll(os.Getenv("LAZY_MOTD_STOPPING"), `\n`, "\n")
+	motdFromServer := envOr("LAZY_MOTD_FROM_SERVER", "true")
 
 	javaCmd := fmt.Sprintf("%s -Xms%s -Xmx%s %s -jar %s nogui --port %s",
 		javaBin, xms, xmx, strings.TrimSpace(jvmOpts), launcherJar, srvPort)
+
+	var motdBlock strings.Builder
+	if motdSleeping != "" || motdStarting != "" || motdStopping != "" {
+		motdBlock.WriteString("\n[motd]\n")
+		if motdSleeping != "" {
+			fmt.Fprintf(&motdBlock, "sleeping = %q\n", motdSleeping)
+		}
+		if motdStarting != "" {
+			fmt.Fprintf(&motdBlock, "starting = %q\n", motdStarting)
+		}
+		if motdStopping != "" {
+			fmt.Fprintf(&motdBlock, "stopping = %q\n", motdStopping)
+		}
+		fmt.Fprintf(&motdBlock, "from_server = %s\n", motdFromServer)
+	}
 
 	cfg := fmt.Sprintf(`[config]
 version = %q
@@ -288,7 +307,7 @@ wake_whitelist = %s
 [time]
 sleep_after = %s
 minimum_online_time = %s
-`, lazymcVersion, pubAddr, mcVersion, mcProtocol, srvPort, dataDir, javaCmd, wakeWhitelist, sleepAfter, minOnline)
+%s`, lazymcVersion, pubAddr, mcVersion, mcProtocol, srvPort, dataDir, javaCmd, wakeWhitelist, sleepAfter, minOnline, motdBlock.String())
 
 	cfgPath := "/tmp/lazymc.toml"
 	if err := os.WriteFile(cfgPath, []byte(cfg), 0o644); err != nil {
